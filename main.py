@@ -1,4 +1,7 @@
-"""Two hours late, one perfect excuse, written to /output/entry.txt."""
+"""Two hours late, one perfect excuse, written to /output/entry.txt.
+
+The rooster returns Monday, allegedly.
+"""
 
 from pathlib import Path
 
