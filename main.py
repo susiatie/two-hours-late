@@ -1,20 +1,22 @@
-"""Two hours late, one perfect excuse, written to /output/entry.txt.
+"""Two hours late, one perfect excuse, for /output/entry.txt.
 
 The rooster returns Monday, allegedly.
+Ms. Hart has been offered a formal apology and coffee.
 """
 
 from pathlib import Path
 
-TEXT_TO_BOSS = (
-    "Morning, Ms. Hart — overslept two hours after my 6 a.m. alarm, "
-    "backup alarm, and neighbor's rooster all filed for the same day off."
+EXCUSE = (
+    "Ms. Hart, my 6 a.m. alarm and its backup both trusted the "
+    "neighbor's rooster, who chose today to retire."
 )
 
 
-def send():
-    path = Path("/output/entry.txt")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(TEXT_TO_BOSS.encode("utf-8"))
+def main():
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(EXCUSE, encoding="utf-8")
 
 
-send()
+if __name__ == "__main__":
+    main()
